@@ -17,6 +17,17 @@ This project is a continuation of the `perceptron-practice` repository. Instead 
 
 ---
 
+## Animations
+
+Below are the training runs initialized with a bad starting boundary vector $\theta_{\text{initial}}$ to demonstrate how gradient descent actively navigates to the optimal solution. 
+
+| 3D Path of Gradient Descent | 2D Decision Boundary Evolution (PC1 vs PC2) |
+| :---: | :---: |
+| ![3D Loss Path](logistic_3d_path.gif) | ![2D Boundary Evolution](logistic_boundary_evolution.gif) |
+| *Traces the path of the two weights with the highest variance as they slide down the objective function surface toward the local minimum.* | *Shows the linear decision boundary projected onto the first two Principal Components (PCs) of the dataset as it converges on the data.* |
+
+---
+
 ## Mathematical formulation
 
 The Logistic Linear Classifier minimizes a regularized objective function combining the **binary cross-entropy loss** with an **$L_2$ regularization penalty** on the weights (excluding the bias).
@@ -27,15 +38,27 @@ The objective function $E(\theta)$ to minimize is defined as:
 $$E(\theta) = L(X, y, \theta) + \lambda R(\theta)$$
 
 Where:
-*   **$L(X, y, \theta)$** is the mean Binary Cross-Entropy Loss over the $n$ samples:
-    $$L(X, y, \theta) = -\frac{1}{n} \sum_{i=1}^{n} \left[ y^{(i)} \log\left(g(z^{(i)})\right) + (1 - y^{(i)}) \log\left(1 - g\left(z^{(i)}\right)\right) \right]$$
-*   **$g(z)$** is the logistic (sigmoid) activation function:
-    $$g(z) = \frac{1}{1 + e^{-z}}$$
-*   **$z^{(i)}$** is the linear combination of features for the $i$-th sample. Here, we apply the **bias trick** by appending a column of $1$s to the feature matrix $X$, absorbing the offset into the last element of the weight vector $\theta$:
-    $$z^{(i)} = X^{(i)} \theta = \sum_{j=1}^{d-1} X^{(i)}_j \theta_j + \theta_{\text{bias}}$$
-*   **$R(\theta)$** is the $L_2$ regularization term which penalizes feature weights but **ignores the bias term** ($\theta_{\text{bias}}$) to prevent underfitting the offset:
-    $$R(\theta) = \|\theta_{1:d-1}\|_2^2 = \sum_{j=1}^{d-1} \theta_j^2$$
-*   **$\lambda$** is the regularization strength parameter (set to $0.1$ by default).
+* $L(X, y, \theta)$ is the mean Binary Cross-Entropy Loss over the $n$ samples.
+* $g(z)$ is the logistic (sigmoid) activation function.
+* $z^{(i)}$ is the linear combination of features for the $i$-th sample (utilizing the bias trick).
+* $R(\theta)$ is the $L_2$ regularization term which penalizes feature weights but **ignores the bias term** ($\theta_{\text{bias}}$).
+* $\lambda$ is the regularization strength parameter (set to $0.1$ by default).
+
+**Binary Cross-Entropy Loss:**
+
+$$L(X, y, \theta) = -\frac{1}{n} \sum_{i=1}^{n} \left[ y^{(i)} \log(g(z^{(i)})) + (1 - y^{(i)}) \log(1 - g(z^{(i)})) \right]$$
+
+**Sigmoid Activation:**
+
+$$g(z) = \frac{1}{1 + e^{-z}}$$
+
+**Linear Combination (with bias trick):**
+
+$$z^{(i)} = X^{(i)} \theta = \sum_{j=1}^{d-1} X^{(i)}_j \theta_j + \theta_{\text{bias}}$$
+
+**$L_2$ Regularization:**
+
+$$R(\theta) = \|\theta_{1:d-1}\|_2^2 = \sum_{j=1}^{d-1} \theta_j^2$$
 
 ### The Gradient
 By utilizing the identity of the sigmoid derivative, $g'(z) = g(z)(1 - g(z))$, the gradient of the objective function with respect to the weights vector $\theta$ simplifies to a clean vectorized format:
@@ -60,17 +83,6 @@ To evaluate the generalization performance of the classifier, we run a **5-Fold 
 | **Average** | **88.51%** |
 
 Given that the dataset is not linearly separable, an average classification accuracy of **88.51%** indicates that the logistic linear model represents a robust fit for this feature space.
-
----
-
-## Animations
-
-Below are the training runs initialized with a bad starting boundary vector $\theta_{\text{initial}}$ to demonstrate how gradient descent actively navigates to the optimal solution. 
-
-| 3D Path of Gradient Descent | 2D Decision Boundary Evolution (PC1 vs PC2) |
-| :---: | :---: |
-| ![3D Loss Path](logistic_3d_path.gif) | ![2D Boundary Evolution](logistic_boundary_evolution.gif) |
-| *Traces the path of the two weights with the highest variance as they slide down the objective function surface toward the local minimum.* | *Shows the linear decision boundary projected onto the first two Principal Components (PCs) of the dataset as it converges on the data.* |
 
 ---
 
