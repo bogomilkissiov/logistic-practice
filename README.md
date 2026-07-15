@@ -118,14 +118,13 @@ To run the program and generate these animations locally:
 
 ## Brainstorming & Derivation Notes
 
-The handwritten notes below outline the mathematical foundation and optimization logic utilized in this project. You can access the full PDF file here: [logistic_notes.pdf](logistic_notes.pdf).
+The handwritten notes below outline the mathematical foundation and optimization logic utilized in this project.
 
 ### Summary of Contents
-* **Page 1: Loss & Gradient Derivation**: Shows the step-by-step calculus deriving the gradient of the Binary Cross-Entropy loss function with respect to the weights ($\theta$) and bias ($\theta_0$). By utilizing the identity of the Sigmoid derivative ($g'(z) = g(z)(1 - g(z))$), the algebra simplifies down to a vectorized gradient:
-  $$\nabla \text{loss} = \frac{1}{n} X^T \left(\text{Sigmoid}(X\theta + \theta_0) - y\right)$$
-* **Page 2: Optimization & Stopping Conditions**: Details the iterative updates of gradient descent ($\theta_{t+1} = \theta_t - \alpha \nabla f(\theta_t)$) and outlines the three stopping conditions for the algorithm:
-  1. The gradient vector equals zero ($\nabla f(\theta_i) = 0$).
-  2. The absolute change in loss between iterations falls below a given threshold ($|f(\theta_{i+1}) - f(\theta_i)| < \text{threshold}$).
+* **Page 1: Loss & Gradient Derivation**: Shows the step-by-step calculus deriving the gradient of the Binary Cross-Entropy loss function with respect to the weights $(\theta)$ and bias $(\theta_0)$. By utilizing the identity of the Sigmoid derivative $(g'(z) = g(z)(1 - g(z)))$, the algebra simplifies down to a vectorized gradient: $\nabla \text{loss} = \frac{1}{n} X^T \left(\text{Sigmoid}(X\theta + \theta_0) - y\right)$
+* **Page 2: Optimization & Stopping Conditions**: Details the iterative updates of gradient descent $(\theta_{t+1} = \theta_t - \alpha \nabla f(\theta_t))$ and outlines the three stopping conditions for the algorithm:
+  1. The gradient vector equals zero $(\nabla f(\theta_i) = 0)$.
+  2. The absolute change in loss between iterations falls below a given threshold $(|f(\theta_{i+1}) - f(\theta_i)| < \text{threshold})$.
   3. Reaching a manually determined maximum number of iterations.
 
 ### Notes Gallery
