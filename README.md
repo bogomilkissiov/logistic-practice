@@ -88,7 +88,7 @@ Given that the dataset is not linearly separable, an average classification accu
 
 ## Agent Rewrite (Scikit-Learn Optimization)
 
-The file `agent_rewrite.py` was completely rewritten by the Antigravity IDE agent to demonstrate how much more concise and efficient the program could be when leveraging the `scikit-learn` library. 
+The file `agent_rewrite.py` was completely rewritten by the Antigravity IDE agent to demonstrate how much more concise the program could be when leveraging the `scikit-learn` library. 
 
 By replacing the manual batch gradient descent and data scaling with `scikit-learn`'s `LogisticRegression` (using the highly optimized L-BFGS solver) and `StandardScaler`, the code becomes significantly faster and simpler while maintaining the exact same classification accuracy. It also uses `scikit-learn`'s `PCA` implementation to efficiently project the final decision boundary. 
 
